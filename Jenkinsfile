@@ -22,6 +22,7 @@ pipeline {
 
         stage('Test Application') {
             steps {
+                sh 'exit 1'
                 sh 'sleep 3'
                 sh 'curl -f http://localhost:8081'
                 echo 'Application test successful!'
