@@ -34,4 +34,27 @@ pipeline {
             }
         }
     }
+
+    post {
+        failure {
+            mail to: 'nandhanagolden@gmail.com',
+                 subject: "Jenkins Build Failed: ${env.JOB_NAME}",
+                 body: """Hello,
+
+Jenkins pipeline execution has failed.
+
+Job: ${env.JOB_NAME}
+Build Number: ${env.BUILD_NUMBER}
+Build URL: ${env.BUILD_URL}
+
+Please check the Jenkins Console Output.
+
+Regards,
+Jenkins"""
+        }
+
+        success {
+            echo 'Jenkins pipeline completed successfully!'
+        }
+    }
 }
